@@ -1,0 +1,20 @@
+# Build files
+bin/
+obj/
+
+# IDE files
+.idea/
+.vs/
+*.iml
+
+# macOS files
+.DS_Store
+
+# SQLite databases and temporary files
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# HTTP client responses
+.http/

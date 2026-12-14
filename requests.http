@@ -1,0 +1,742 @@
+@baseUrl = http://localhost:5084
+
+### 1. Create an available book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "author": "George Orwell",
+  "price": 12.99,
+  "isAvailable": true
+}
+
+
+### 2. Create an unavailable book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Animal Farm",
+  "author": "George Orwell",
+  "price": 9.99,
+  "isAvailable": false
+}
+
+
+### 3. Create a book by another author
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "The Hobbit",
+  "author": "J.R.R. Tolkien",
+  "price": 14.99,
+  "isAvailable": true
+}
+
+
+### 4. Retrieve all books
+GET {{baseUrl}}/books
+
+
+### 5. Retrieve a book by ID
+GET {{baseUrl}}/books/1
+
+
+### 6. Retrieve available books
+GET {{baseUrl}}/books/available
+
+
+### 7. Retrieve books by author
+GET {{baseUrl}}/books/by-author?author=George%20Orwell
+
+
+### 8. Search for a nonexistent author
+GET {{baseUrl}}/books/by-author?author=Unknown
+
+
+### 9. Search without an author
+GET {{baseUrl}}/books/by-author
+
+
+### 10. Update a book
+PUT {{baseUrl}}/books/1
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "author": "George Orwell",
+  "price": 15.99,
+  "isAvailable": false
+}
+
+
+### 11. Verify the update
+GET {{baseUrl}}/books/1
+
+
+### 12. Delete a book
+DELETE {{baseUrl}}/books/2
+
+
+### 13. Retrieve the deleted book
+GET {{baseUrl}}/books/2
+
+
+### 14. Create a book with an empty name
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "",
+  "author": "George Orwell",
+  "price": 10,
+  "isAvailable": true
+}
+
+
+### 15. Create a book with an empty author
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Test Book",
+  "author": "",
+  "price": 10,
+  "isAvailable": true
+}
+
+
+### 16. Create a book with a negative price
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Test Book",
+  "author": "Test Author",
+  "price": -10,
+  "isAvailable": true
+}
+
+
+### 17. Update a nonexistent book
+PUT {{baseUrl}}/books/999
+Content-Type: application/json
+
+{
+  "name": "Test Book",
+  "author": "Test Author",
+  "price": 10,
+  "isAvailable": true
+}
+
+
+### 18. Delete a nonexistent book
+DELETE {{baseUrl}}/books/999
+
+
+### 19. Retrieve all remaining books
+GET {{baseUrl}}/books
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@baseUrl = http://localhost:5084
+
+### 1. Retrieve all books with author details
+GET {{baseUrl}}/books
+
+
+### 2. Retrieve a specific book
+GET {{baseUrl}}/books/1
+
+
+### 3. Retrieve available books
+GET {{baseUrl}}/books/available
+
+
+### 4. Filter by author name
+GET {{baseUrl}}/books/by-author?authorName=George%20Orwell
+
+
+### 5. Filter by author ID
+GET {{baseUrl}}/books/by-author-id/2
+
+
+### 6. Filter by nonexistent author ID
+GET {{baseUrl}}/books/by-author-id/999
+
+
+### 7. Missing author name
+GET {{baseUrl}}/books/by-author
+
+
+### 8. Create a book with a valid author
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Animal Farm",
+  "price": 9.99,
+  "isAvailable": true,
+  "authorId": 1
+}
+
+
+### 9. Create a book with an invalid author
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Invalid Book",
+  "price": 10,
+  "isAvailable": true,
+  "authorId": 999
+}
+
+
+### 10. Create a book without an author ID
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Missing Author",
+  "price": 10,
+  "isAvailable": true
+}
+
+
+### 11. Update a book with a valid author
+PUT {{baseUrl}}/books/1
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "price": 17.99,
+  "isAvailable": true,
+  "authorId": 1
+}
+
+
+### 12. Update a book with an invalid author
+PUT {{baseUrl}}/books/1
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "price": 20,
+  "isAvailable": true,
+  "authorId": 999
+}
+
+
+### 13. Update a nonexistent book
+PUT {{baseUrl}}/books/999
+Content-Type: application/json
+
+{
+  "name": "Test Book",
+  "price": 10,
+  "isAvailable": true,
+  "authorId": 1
+}
+
+
+### 14. Verify failed update did not modify the book
+GET {{baseUrl}}/books/1
+
+
+### 15. Retrieve all books
+GET {{baseUrl}}/books
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@baseUrl = http://localhost:5084
+
+### 1. Retrieve all authors with books
+GET {{baseUrl}}/authors
+
+
+### 2. Retrieve George Orwell
+GET {{baseUrl}}/authors/1
+
+
+### 3. Retrieve a nonexistent author
+GET {{baseUrl}}/authors/999
+
+
+### 4. Create a new author
+POST {{baseUrl}}/authors
+Content-Type: application/json
+
+{
+  "name": "Test Author"
+}
+
+
+### 5. Create an author with an empty name
+POST {{baseUrl}}/authors
+Content-Type: application/json
+
+{
+  "name": ""
+}
+
+
+### 6. Create an author with a client-supplied book
+POST {{baseUrl}}/authors
+Content-Type: application/json
+
+{
+  "name": "Another Test Author",
+  "books": [
+    {
+      "name": "Unwanted Book",
+      "price": 10,
+      "isAvailable": true
+    }
+  ]
+}
+
+
+### 7. Retrieve all authors
+GET {{baseUrl}}/authors
+
+
+### 8. Update an author
+PUT {{baseUrl}}/authors/3
+Content-Type: application/json
+
+{
+  "name": "Updated Test Author"
+}
+
+
+### 9. Update a nonexistent author
+PUT {{baseUrl}}/authors/999
+Content-Type: application/json
+
+{
+  "name": "Updated Author"
+}
+
+
+### 10. Update with an invalid name
+PUT {{baseUrl}}/authors/3
+Content-Type: application/json
+
+{
+  "name": ""
+}
+
+
+### 11. Create a book belonging to our test author
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Cascade Test Book",
+  "price": 10,
+  "isAvailable": true,
+  "authorId": 3
+}
+
+
+### 12. Retrieve the test author with their book
+GET {{baseUrl}}/authors/3
+
+
+### 13. Delete the test author
+DELETE {{baseUrl}}/authors/3
+
+
+### 14. Verify author deletion
+GET {{baseUrl}}/authors/3
+
+
+### 15. Verify cascade deletion
+GET {{baseUrl}}/books
+
+
+### 16. Delete a nonexistent author
+DELETE {{baseUrl}}/authors/999
+
+
+### 17. Delete the other test author
+DELETE {{baseUrl}}/authors/4
+
+
+### 18. Retrieve remaining authors
+GET {{baseUrl}}/authors
+
+
+
+
+
+
+
+
+
+
+
+
+
+@baseUrl = http://localhost:5084
+
+### 1. Retrieve all suppliers
+GET {{baseUrl}}/suppliers
+
+
+### 2. Create first supplier
+POST {{baseUrl}}/suppliers
+Content-Type: application/json
+
+{
+  "name": "London Books Distribution",
+  "email": "sales@londonbooks.example"
+}
+
+
+### 3. Create second supplier
+POST {{baseUrl}}/suppliers
+Content-Type: application/json
+
+{
+  "name": "Global Book Supplies",
+  "email": "sales@globalbooks.example"
+}
+
+
+### 4. Retrieve all suppliers
+GET {{baseUrl}}/suppliers
+
+
+### 5. Retrieve supplier by ID
+GET {{baseUrl}}/suppliers/1
+
+
+### 6. Retrieve nonexistent supplier
+GET {{baseUrl}}/suppliers/999
+
+
+### 7. Create supplier with empty name
+POST {{baseUrl}}/suppliers
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "test@example.com"
+}
+
+
+### 8. Create supplier with empty email
+POST {{baseUrl}}/suppliers
+Content-Type: application/json
+
+{
+  "name": "Test Supplier",
+  "email": ""
+}
+
+
+### 9. Update supplier
+PUT {{baseUrl}}/suppliers/1
+Content-Type: application/json
+
+{
+  "name": "London Books Distribution Ltd",
+  "email": "contact@londonbooks.example"
+}
+
+
+### 10. Update nonexistent supplier
+PUT {{baseUrl}}/suppliers/999
+Content-Type: application/json
+
+{
+  "name": "Test Supplier",
+  "email": "test@example.com"
+}
+
+
+### 11. Delete nonexistent supplier
+DELETE {{baseUrl}}/suppliers/999
+
+
+### 12. Test client-supplied ID and nested books
+POST {{baseUrl}}/suppliers
+Content-Type: application/json
+
+{
+  "id": 100,
+  "name": "Temporary Supplier",
+  "email": "temporary@example.com",
+  "books": [
+    {
+      "name": "Unwanted Book",
+      "price": 10,
+      "authorId": 1,
+      "isAvailable": true
+    }
+  ]
+}
+
+
+### 13. Delete temporary supplier
+DELETE {{baseUrl}}/suppliers/3
+
+
+### 14. Retrieve remaining suppliers
+GET {{baseUrl}}/suppliers
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### 1. Assign supplier 1 to book 1
+POST {{baseUrl}}/books/1/suppliers/1
+
+
+### 2. Assign supplier 2 to book 1
+POST {{baseUrl}}/books/1/suppliers/2
+
+
+### 3. Assign supplier 1 to book 3
+POST {{baseUrl}}/books/3/suppliers/1
+
+
+### 4. Attempt duplicate assignment
+POST {{baseUrl}}/books/1/suppliers/1
+
+
+### 5. Assign to nonexistent book
+POST {{baseUrl}}/books/999/suppliers/1
+
+
+### 6. Assign nonexistent supplier
+POST {{baseUrl}}/books/1/suppliers/999
+
+
+### 7. Retrieve book with two suppliers
+GET {{baseUrl}}/books/1
+
+
+### 8. Retrieve supplier with two books
+GET {{baseUrl}}/suppliers/1
+
+
+### 9. Retrieve all books
+GET {{baseUrl}}/books
+
+
+### 10. Remove supplier 2 from book 1
+DELETE {{baseUrl}}/books/1/suppliers/2
+
+
+### 11. Attempt to remove nonexistent relationship
+DELETE {{baseUrl}}/books/1/suppliers/2
+
+
+### 12. Remove association from nonexistent book
+DELETE {{baseUrl}}/books/999/suppliers/1
+
+
+### 13. Remove association with nonexistent supplier
+DELETE {{baseUrl}}/books/1/suppliers/999
+
+
+### 14. Verify book's remaining suppliers
+GET {{baseUrl}}/books/1
+
+
+### 15. Verify supplier 2 still exists
+GET {{baseUrl}}/suppliers/2
+
+
+### 16. Delete supplier 1
+DELETE {{baseUrl}}/suppliers/1
+
+
+### 17. Verify all books still exist
+GET {{baseUrl}}/books
+
+
+### 18. Verify remaining suppliers
+GET {{baseUrl}}/suppliers
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Temporarily change the author of 1984
+PUT http://localhost:5084/books/1
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "price": 17.99,
+  "isAvailable": true,
+  "authorId": 2
+}
+
+### Verify the new author
+GET http://localhost:5084/books/1
+
+### Verify the previous author's books
+GET http://localhost:5084/authors/1
+
+### Verify the new author's books
+GET http://localhost:5084/authors/2
+
+### Restore the original author
+PUT http://localhost:5084/books/1
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "price": 17.99,
+  "isAvailable": true,
+  "authorId": 1
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Assign the remaining supplier to 1984
+POST http://localhost:5084/books/1/suppliers/2
+
+### Update the book's price
+PUT http://localhost:5084/books/1
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "price": 19.99,
+  "isAvailable": true,
+  "authorId": 1
+}
+
+### Verify the book and its suppliers
+GET http://localhost:5084/books/1
+
+### Verify the supplier still supplies the book
+GET http://localhost:5084/suppliers/2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Create a temporary book
+POST http://localhost:5084/books
+Content-Type: application/json
+
+{
+  "name": "Deletion Test Book",
+  "price": 10,
+  "isAvailable": true,
+  "authorId": 1
+}
+
+### Assign supplier 2
+POST http://localhost:5084/books/6/suppliers/2
+
+### Verify the relationship
+GET http://localhost:5084/books/6
+
+### Delete the temporary book
+DELETE http://localhost:5084/books/6
+
+### Verify book deletion
+GET http://localhost:5084/books/6
+
+### Verify supplier preservation
+GET http://localhost:5084/suppliers/2
+
+### Verify author preservation
+GET http://localhost:5084/authors/1
